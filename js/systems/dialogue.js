@@ -1,6 +1,6 @@
 /**
- * Sistema de Diálogo e Narrativa Interativa
- * Controla efeito máquina de escrever, crachás de fonte [D]/[A]/[I] e notas educativas.
+ * Sistema de Diálogo e Escolhas Narrativas
+ * Fielmente desenhado conforme as Imagens 3 e 4
  */
 import { Sound } from '../core/sound.js';
 import { Input } from '../core/input.js';
@@ -9,10 +9,11 @@ class DialogueSystem {
   constructor() {
     this.box = document.getElementById('dialogue-box');
     this.speakerName = document.getElementById('speaker-name');
-    this.speakerAvatar = document.getElementById('speaker-avatar');
+    this.speakerSymbol = document.getElementById('speaker-symbol');
     this.sourceBadge = document.getElementById('source-badge');
     this.dialogueText = document.getElementById('dialogue-text');
     this.choicesContainer = document.getElementById('dialogue-choices');
+    this.skipPrompt = document.getElementById('skip-prompt');
 
     this.eduCard = document.getElementById('educational-card');
     this.eduContent = document.getElementById('edu-content');
@@ -22,18 +23,24 @@ class DialogueSystem {
     this.currentIndex = 0;
     this.currentText = '';
     this.displayedChars = 0;
-    this.typeSpeed = 0.025; // segundos por caractere
+    this.typeSpeed = 0.02;
     this.typeTimer = 0;
     this.isTyping = false;
     this.onComplete = null;
     this.pendingEduNote = null;
+    this.hasActiveChoices = false;
 
     this.initEvents();
   }
 
   initEvents() {
     if (this.box) {
-      this.box.addEventListener('click', () => this.advance());
+      this.box.addEventListener('click', () => {
+        if (!this.hasActiveChoices) this.advance();
+      });
+    }
+    if (this.skipPrompt) {
+      this.skipPrompt.addEventListener('click', () => this.skipAll());
     }
     if (this.eduClose) {
       this.eduClose.addEventListener('click', () => {
@@ -50,6 +57,7 @@ class DialogueSystem {
     this.pendingEduNote = educationalNote;
 
     this.box.classList.remove('hidden');
+    if (this.skipPrompt) this.skipPrompt.classList.remove('hidden');
     this.showLine(this.queue[0]);
   }
 
@@ -60,16 +68,33 @@ class DialogueSystem {
     this.dialogueText.textContent = '';
     this.isTyping = true;
     this.typeTimer = 0;
+    this.hasActiveChoices = false;
 
-    // Configura selo de fidelidade histórica
+    // Configura o selo de fidelidade [D] / [A] / [I]
     this.updateSourceBadge(line.tag || 'D');
 
-    // Avatar representativo
-    this.updateAvatar(line.speaker);
-
-    // Esconde escolhas enquanto digita
-    this.choicesContainer.classList.add('hidden');
-    this.choicesContainer.innerHTML = '';
+    // Prepara escolhas se existirem na linha (Imagem 4)
+    if (this.choicesContainer) {
+      this.choicesContainer.innerHTML = '';
+      if (line.choices && line.choices.length > 0) {
+        this.choicesContainer.classList.remove('hidden');
+        this.hasActiveChoices = true;
+        line.choices.forEach(ch => {
+          const btn = document.createElement('button');
+          btn.className = 'dialogue-choice-item';
+          btn.textContent = `> ${ch.text}`;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            Sound.playInteract();
+            if (ch.onSelect) ch.onSelect();
+            this.advance();
+          });
+          this.choicesContainer.appendChild(btn);
+        });
+      } else {
+        this.choicesContainer.classList.add('hidden');
+      }
+    }
   }
 
   updateSourceBadge(tag) {
@@ -77,35 +102,16 @@ class DialogueSystem {
     if (tag === 'D') {
       this.sourceBadge.classList.add('badge-d');
       this.sourceBadge.textContent = '[D] Documentado na Fonte';
-      this.sourceBadge.title = 'Fato ou fala diretamente preservado no Papiro Chester Beatty I';
+      this.sourceBadge.title = 'Fato ou fala preservado no Papiro Chester Beatty I';
     } else if (tag === 'A') {
       this.sourceBadge.classList.add('badge-a');
       this.sourceBadge.textContent = '[A] Adaptação';
-      this.sourceBadge.title = 'Adaptação realizada pelo grupo para tornar a cena compreensível e jogável';
+      this.sourceBadge.title = 'Adaptação realizada para tornar a cena jogável';
     } else if (tag === 'I') {
       this.sourceBadge.classList.add('badge-i');
       this.sourceBadge.textContent = '[I] Inferência';
-      this.sourceBadge.title = 'Interpretação acadêmica ou inferência onde as fontes divergem';
+      this.sourceBadge.title = 'Interpretação acadêmica onde as fontes divergem';
     }
-  }
-
-  updateAvatar(speaker) {
-    const emojis = {
-      'Hórus': '🦅',
-      'Seth': '🐺',
-      'Rá': '☀️',
-      'Thoth': '📝',
-      'Shu': '🌬️',
-      'Ísis': '🪶',
-      'Atum': '🌅',
-      'Banebdjedet': '🐏',
-      'Neith (Resposta)': '🏹'
-    };
-    this.speakerAvatar.textContent = emojis[speaker] || '🏺';
-    this.speakerAvatar.style.display = 'flex';
-    this.speakerAvatar.style.alignItems = 'center';
-    this.speakerAvatar.style.justifyContent = 'center';
-    this.speakerAvatar.style.fontSize = '1.2rem';
   }
 
   update(dt) {
@@ -116,7 +122,7 @@ class DialogueSystem {
         this.displayedChars++;
         this.dialogueText.textContent = this.currentText.slice(0, this.displayedChars);
 
-        if (this.displayedChars % 2 === 0) {
+        if (this.displayedChars % 3 === 0) {
           Sound.playTextBlip();
         }
 
@@ -126,15 +132,13 @@ class DialogueSystem {
       }
     }
 
-    // Tecla de avanço do diálogo
-    if (Input.isActionJustPressed('INTERACT') && this.isActive()) {
+    if (Input.isActionJustPressed('INTERACT') && this.isActive() && !this.hasActiveChoices) {
       this.advance();
     }
   }
 
   advance() {
     if (this.isTyping) {
-      // Pula direto para o fim do texto atual
       this.displayedChars = this.currentText.length;
       this.dialogueText.textContent = this.currentText;
       this.isTyping = false;
@@ -150,11 +154,17 @@ class DialogueSystem {
     }
   }
 
+  skipAll() {
+    Sound.playInteract();
+    this.close();
+  }
+
   close() {
     this.box.classList.add('hidden');
+    if (this.skipPrompt) this.skipPrompt.classList.add('hidden');
     this.queue = [];
+    this.hasActiveChoices = false;
 
-    // Mostra a nota educativa associada à cena se houver
     if (this.pendingEduNote) {
       this.showEducationalNote(this.pendingEduNote);
       this.pendingEduNote = null;

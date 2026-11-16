@@ -1,5 +1,6 @@
 /**
  * Cena de Menu Principal / Tela de Título
+ * Redesenhada fielmente com base na Imagem 1 (Top-Left)
  */
 import { Scene } from './scene.js';
 import { CONFIG } from '../config.js';
@@ -12,27 +13,23 @@ export class MenuScene extends Scene {
   constructor() {
     super('Menu');
     this.options = [
-      { text: '▶ Iniciar Julgamento (Ato I)', action: () => Scenes.goTo('Act1') },
-      { text: '📜 Prólogo: Registro das Paredes', action: () => Scenes.goTo('Intro') },
-      { text: '🏺 Consultar Codex Mitológico', action: () => Codex.open() },
+      { text: '◇ NOVO JOGO', action: () => Scenes.goTo('Act1') },
+      { text: 'CONTINUAR', action: () => Scenes.goTo('Act1') },
+      { text: 'CODEX DE DEUSES', action: () => Codex.open() },
+      { text: 'PRÓLOGO: REGISTRO DAS PAREDES', action: () => Scenes.goTo('Intro') },
     ];
     this.selectedIndex = 0;
     this.timer = 0;
   }
 
   enter() {
-    // Esconde HUD durante o menu
     const hud = document.getElementById('game-hud');
-    const objBanner = document.getElementById('objective-banner');
     if (hud) hud.classList.add('hidden');
-    if (objBanner) objBanner.classList.add('hidden');
   }
 
   exit() {
     const hud = document.getElementById('game-hud');
-    const objBanner = document.getElementById('objective-banner');
     if (hud) hud.classList.remove('hidden');
-    if (objBanner) objBanner.classList.remove('hidden');
   }
 
   update(dt) {
@@ -53,89 +50,255 @@ export class MenuScene extends Scene {
   }
 
   render(ctx) {
-    // Fundo estilizado com gradiente crepuscular
-    const bgGrad = ctx.createLinearGradient(0, 0, 0, CONFIG.VIRTUAL_HEIGHT);
-    bgGrad.addColorStop(0, '#0a0d14');
-    bgGrad.addColorStop(0.6, '#181b24');
-    bgGrad.addColorStop(1, '#2c1e14');
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, CONFIG.VIRTUAL_WIDTH, CONFIG.VIRTUAL_HEIGHT);
+    const W = CONFIG.VIRTUAL_WIDTH;
+    const H = CONFIG.VIRTUAL_HEIGHT;
 
-    // Moldura decorativa em dourado
-    ctx.strokeStyle = CONFIG.COLORS.SAND_GOLD;
-    ctx.lineWidth = 2;
-    ctx.strokeRect(16, 16, CONFIG.VIRTUAL_WIDTH - 32, CONFIG.VIRTUAL_HEIGHT - 32);
+    // 1. Céu crepuscular degradê (Azul profundo até o laranja dourado - Imagem 1)
+    const skyGrad = ctx.createLinearGradient(0, 0, 0, H * 0.75);
+    skyGrad.addColorStop(0, '#0c1a2e');
+    skyGrad.addColorStop(0.35, '#1e3a5f');
+    skyGrad.addColorStop(0.7, '#c25e1a');
+    skyGrad.addColorStop(1, '#fde68a');
+    ctx.fillStyle = skyGrad;
+    ctx.fillRect(0, 0, W, H);
 
-    // Cantoneiras ornamentais
-    this.drawCorner(ctx, 16, 16);
-    this.drawCorner(ctx, CONFIG.VIRTUAL_WIDTH - 16, 16, true);
-    this.drawCorner(ctx, 16, CONFIG.VIRTUAL_HEIGHT - 16, false, true);
-    this.drawCorner(ctx, CONFIG.VIRTUAL_WIDTH - 16, CONFIG.VIRTUAL_HEIGHT - 16, true, true);
+    // 2. Grande Sol Dourado nascendo sobre as pirâmides
+    const sunGrad = ctx.createRadialGradient(260, 200, 10, 260, 200, 80);
+    sunGrad.addColorStop(0, '#ffffff');
+    sunGrad.addColorStop(0.5, '#fde047');
+    sunGrad.addColorStop(0.85, '#f97316');
+    sunGrad.addColorStop(1, 'rgba(249, 115, 22, 0)');
+    ctx.fillStyle = sunGrad;
+    ctx.beginPath();
+    ctx.arc(260, 200, 80, 0, Math.PI * 2);
+    ctx.fill();
 
-    // Título Principal com Brilho Pulsante
-    const glow = Math.sin(this.timer * 3) * 4;
+    // 3. Pirâmides de Gizé no horizonte (Imagem 1)
+    this.drawPyramidSilhouette(ctx, 230, 255, 160, 95, '#b45309');
+    this.drawPyramidSilhouette(ctx, 350, 255, 130, 75, '#92400e');
+
+    // 4. Águas calmas do Rio Nilo refletindo o nascer do sol
+    const river = ctx.createLinearGradient(0, 245, 0, H);
+    river.addColorStop(0, '#0284c7');
+    river.addColorStop(0.4, '#38bdf8');
+    river.addColorStop(1, '#0c4a6e');
+    ctx.fillStyle = river;
+    ctx.fillRect(0, 245, W, H - 245);
+
+    // Reflexo dourado
+    ctx.fillStyle = 'rgba(253, 224, 71, 0.4)';
+    ctx.fillRect(200, 245, 120, H - 245);
+
+    // Pequena embarcação a vela no Nilo (Imagem 1)
+    this.drawBoat(ctx, 430, 258, this.timer);
+
+    // Silhueta de palmeiras à beira do rio
+    this.drawPalmSilhouette(ctx, 480, 275, 55);
+    this.drawPalmSilhouette(ctx, 510, 280, 70);
+
+    // ==========================================================
+    // 5. BUSTO IMPONENTE DE HÓRUS EM PERFIL À ESQUERDA (Imagem 1)
+    // ==========================================================
+    this.drawHorusTitleProfile(ctx, 90, H - 15);
+
+    // ==========================================================
+    // 6. LOGOTIPO "ENNEAD" COM O OLHO ALADO DE HÓRUS (Imagem 1)
+    // ==========================================================
+    const logoX = 400;
+    const logoY = 90;
+
     ctx.save();
     ctx.textAlign = 'center';
 
-    // Sombra do título
-    ctx.font = '900 48px Cinzel, serif';
-    ctx.fillStyle = '#100c06';
-    ctx.fillText('ENNEAD', CONFIG.VIRTUAL_WIDTH / 2 + 2, 102);
+    // Sombra do logo
+    ctx.font = '900 44px Cinzel, serif';
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+    ctx.fillText('ENNEAD', logoX + 2, logoY + 2);
 
-    // Título frontal em ouro real
-    ctx.fillStyle = CONFIG.COLORS.ROYAL_GOLD;
-    ctx.fillText('ENNEAD', CONFIG.VIRTUAL_WIDTH / 2, 100);
+    // Texto dourado reluzente
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillText('ENNEAD', logoX, logoY);
 
-    // Subtítulo
-    ctx.font = '600 13px Cinzel, serif';
-    ctx.fillStyle = CONFIG.COLORS.SAND_GOLD;
-    ctx.letterSpacing = '2px';
-    ctx.fillText('AS CONTENDAS DE HÓRUS E SETH', CONFIG.VIRTUAL_WIDTH / 2, 126);
+    // O Olho de Hórus (Udjat) como linha sublinhada alada da Imagem 1
+    this.drawEyeUnderline(ctx, logoX, logoY + 14);
 
-    ctx.font = 'italic 10px serif';
-    ctx.fillStyle = '#a0aec0';
-    ctx.fillText('Adaptação Educativa do Papiro Chester Beatty I (XX Dinastia)', CONFIG.VIRTUAL_WIDTH / 2, 144);
-
-    // Ícones centrais: Olho de Hórus e Trono
-    ctx.font = '24px serif';
-    ctx.fillText('🦅  ⚖️  🐺', CONFIG.VIRTUAL_WIDTH / 2, 180);
-
-    // Opções de Menu
-    ctx.font = 'bold 14px Cinzel, serif';
+    // ==========================================================
+    // 7. BOTÕES DE MENU ESTILIZADOS EM CÁPSULAS DOURADAS (Imagem 1)
+    // ==========================================================
     this.options.forEach((opt, idx) => {
-      const y = 225 + idx * 32;
+      const optY = 160 + idx * 30;
       const isSelected = idx === this.selectedIndex;
 
       if (isSelected) {
-        ctx.fillStyle = 'rgba(229, 179, 82, 0.2)';
-        ctx.fillRect(CONFIG.VIRTUAL_WIDTH / 2 - 140, y - 18, 280, 26);
-        ctx.strokeStyle = CONFIG.COLORS.ROYAL_GOLD;
-        ctx.lineWidth = 1;
-        ctx.strokeRect(CONFIG.VIRTUAL_WIDTH / 2 - 140, y - 18, 280, 26);
+        // Cápsula dourada selecionada
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(logoX - 110, optY - 16, 220, 24);
 
-        ctx.fillStyle = CONFIG.COLORS.ROYAL_GOLD;
-        ctx.fillText(`► ${opt.text} ◄`, CONFIG.VIRTUAL_WIDTH / 2, y);
+        ctx.fillStyle = 'rgba(251, 191, 36, 0.18)';
+        ctx.fillRect(logoX - 110, optY - 16, 220, 24);
+
+        ctx.fillStyle = '#fde047';
+        ctx.font = 'bold 12px Cinzel, serif';
+        ctx.fillText(opt.text, logoX, optY);
       } else {
         ctx.fillStyle = '#cbd5e1';
-        ctx.fillText(opt.text, CONFIG.VIRTUAL_WIDTH / 2, y);
+        ctx.font = '600 11px Cinzel, serif';
+        ctx.fillText(opt.text, logoX, optY);
       }
     });
 
-    // Rodapé de instruções
-    ctx.font = '10px Cinzel, serif';
-    ctx.fillStyle = '#718096';
-    ctx.fillText('Use [SETAS / W S] para navegar e [ENTER / ESPAÇO] para selecionar', CONFIG.VIRTUAL_WIDTH / 2, 330);
+    // Rodapé de instruções discretas
+    ctx.font = '9px Cinzel, serif';
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText('Use [SETAS / W S] e [ENTER / ESPAÇO] para escolher', logoX, 320);
 
     ctx.restore();
   }
 
-  drawCorner(ctx, x, y, flipX = false, flipY = false) {
+  // Busto monumental de Hórus de perfil (conforme Imagem 1 Top-Left)
+  drawHorusTitleProfile(ctx, x, y) {
     ctx.save();
     ctx.translate(x, y);
-    ctx.scale(flipX ? -1 : 1, flipY ? -1 : 1);
-    ctx.fillStyle = CONFIG.COLORS.ROYAL_GOLD;
-    ctx.fillRect(0, 0, 12, 3);
-    ctx.fillRect(0, 0, 3, 12);
+
+    // Tronco / Peito azul e dourado
+    ctx.fillStyle = '#1e3a8a';
+    ctx.beginPath();
+    ctx.moveTo(-70, 0);
+    ctx.lineTo(40, 0);
+    ctx.lineTo(20, -110);
+    ctx.lineTo(-60, -90);
+    ctx.closePath();
+    ctx.fill();
+
+    // Colar largo de ouro
+    ctx.fillStyle = '#f59e0b';
+    ctx.beginPath();
+    ctx.arc(-15, -95, 38, 0, Math.PI * 0.9);
+    ctx.lineWidth = 12;
+    ctx.strokeStyle = '#f59e0b';
+    ctx.stroke();
+
+    // Pescoço e Cabeça de Falcão
+    ctx.fillStyle = '#0f172a'; // Nemes azul escuro
+    ctx.fillRect(-65, -190, 60, 95);
+
+    // Faixas douradas no Nemes
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillRect(-65, -165, 60, 6);
+    ctx.fillRect(-65, -135, 60, 6);
+
+    // Rosto de falcão
+    ctx.fillStyle = '#1e3a8a';
+    ctx.beginPath();
+    ctx.arc(-10, -170, 32, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Bico aquilino afiado
+    ctx.fillStyle = '#f59e0b';
+    ctx.beginPath();
+    ctx.moveTo(12, -180);
+    ctx.lineTo(38, -165);
+    ctx.lineTo(12, -150);
+    ctx.closePath();
+    ctx.fill();
+
+    // Olho penetrante de falcão
+    ctx.fillStyle = '#fde047';
+    ctx.fillRect(0, -178, 8, 6);
+    ctx.fillStyle = '#000';
+    ctx.fillRect(4, -176, 4, 4);
+
+    // Grande Disco Solar na cabeça de Hórus (Imagem 1)
+    const sunGrad = ctx.createRadialGradient(-15, -235, 5, -15, -235, 34);
+    sunGrad.addColorStop(0, '#ffffff');
+    sunGrad.addColorStop(0.4, '#fde047');
+    sunGrad.addColorStop(1, '#ea580c');
+    ctx.fillStyle = sunGrad;
+    ctx.beginPath();
+    ctx.arc(-15, -235, 34, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // Olho de Hórus alado sob o título ENNEAD (Imagem 1)
+  drawEyeUnderline(ctx, x, y) {
+    ctx.save();
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 1.5;
+
+    // Linhas de asas laterais
+    ctx.beginPath();
+    ctx.moveTo(x - 90, y);
+    ctx.lineTo(x - 18, y);
+    ctx.moveTo(x + 18, y);
+    ctx.lineTo(x + 90, y);
+    ctx.stroke();
+
+    // Pequeno Olho Udjat no centro
+    ctx.beginPath();
+    ctx.moveTo(x - 10, y);
+    ctx.quadraticCurveTo(x, y - 6, x + 10, y);
+    ctx.quadraticCurveTo(x, y + 6, x - 10, y);
+    ctx.stroke();
+
+    ctx.fillStyle = '#fbbf24';
+    ctx.beginPath();
+    ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Espiral inferior do falcão
+    ctx.beginPath();
+    ctx.moveTo(x + 2, y + 5);
+    ctx.lineTo(x + 2, y + 10);
+    ctx.moveTo(x - 2, y + 5);
+    ctx.quadraticCurveTo(x - 5, y + 8, x - 4, y + 11);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  drawPyramidSilhouette(ctx, x, baseY, w, h, col) {
+    ctx.save();
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.moveTo(x, baseY - h);
+    ctx.lineTo(x - w / 2, baseY);
+    ctx.lineTo(x + w / 2, baseY);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  drawBoat(ctx, x, y, time) {
+    ctx.save();
+    const bob = Math.sin(time * 3) * 1.5;
+    ctx.translate(x, y + bob);
+    ctx.fillStyle = '#78350f';
+    ctx.fillRect(-10, 0, 20, 4);
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.moveTo(0, -16);
+    ctx.lineTo(10, -2);
+    ctx.lineTo(0, -2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  drawPalmSilhouette(ctx, x, y, h) {
+    ctx.save();
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.quadraticCurveTo(x + 5, y - h * 0.5, x + 2, y - h);
+    ctx.stroke();
+    ctx.fillStyle = '#0f172a';
+    ctx.beginPath();
+    ctx.arc(x + 2, y - h, 14, 0, Math.PI * 2);
+    ctx.fill();
     ctx.restore();
   }
 }
