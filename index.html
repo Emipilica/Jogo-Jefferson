@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ENNEAD: As Contendas de Hórus e Seth</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=VT323&family=MedievalSharp&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Container do Jogo -->
+  <div id="game-container">
+    <!-- Canvas Principal do Jogo -->
+    <canvas id="gameCanvas" width="640" height="360"></canvas>
+
+    <!-- Overlay de HUD (Superior) -->
+    <header id="game-hud">
+      <div class="hud-left">
+        <span id="hud-act">ATO I</span>
+        <span class="hud-sep">·</span>
+        <span id="hud-scene">Cena 1: A Reivindicação</span>
+      </div>
+      <div class="hud-right">
+        <button id="btn-codex" class="hud-btn" title="Abrir Codex (Tecla C)">
+          <span class="btn-icon">📜</span> CODEX
+        </button>
+        <button id="btn-sound" class="hud-btn" title="Alternar Som (Tecla M)">
+          <span class="btn-icon">🔊</span>
+        </button>
+        <button id="btn-menu" class="hud-btn" title="Menu Principal (Esc)">
+          <span class="btn-icon">⚙️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Indicador de Objetivo / Dica Contextual -->
+    <div id="objective-banner" class="objective-banner">
+      <span class="objective-icon">✧</span>
+      <span id="objective-text">Aproxime-se do Tribunal de Rá e apresente a reivindicação de Hórus</span>
+    </div>
+
+    <!-- Caixa de Diálogo Narrativa -->
+    <div id="dialogue-box" class="dialogue-box hidden">
+      <div class="dialogue-header">
+        <div class="speaker-info">
+          <div id="speaker-avatar" class="speaker-avatar"></div>
+          <span id="speaker-name" class="speaker-name">Thoth</span>
+        </div>
+        <div id="source-badge" class="source-badge badge-d" title="Dado documentado no Papiro Chester Beatty I">
+          [D] Documentado
+        </div>
+      </div>
+      <div class="dialogue-body">
+        <p id="dialogue-text" class="dialogue-text"></p>
+      </div>
+      <div id="dialogue-choices" class="dialogue-choices hidden"></div>
+      <div class="dialogue-footer">
+        <span class="prompt-hint">Pressione [ESPAÇO / ENTER] para prosseguir ▼</span>
+      </div>
+    </div>
+
+    <!-- Gaveta de Nota Educativa / Histórica -->
+    <div id="educational-card" class="educational-card hidden">
+      <div class="edu-card-header">
+        <span class="edu-icon">🏺</span>
+        <span class="edu-title">Nota Educativa & Histórica</span>
+        <button id="edu-close" class="edu-close-btn">&times;</button>
+      </div>
+      <div id="edu-content" class="edu-content"></div>
+      <div class="edu-footer">
+        <small class="edu-source">Fonte: Papiro Chester Beatty I / UCL Digital Egypt</small>
+      </div>
+    </div>
+
+    <!-- Modal do Codex Mitológico -->
+    <div id="codex-modal" class="modal hidden">
+      <div class="codex-window">
+        <div class="modal-header">
+          <h2>📜 Codex do Egito Antigo</h2>
+          <button id="codex-close" class="modal-close">&times;</button>
+        </div>
+        <div class="codex-layout">
+          <nav class="codex-categories">
+            <button class="cat-btn active" data-cat="all">Todas as Entradas</button>
+            <button class="cat-btn" data-cat="eneade">Núcleo da Enéade</button>
+            <button class="cat-btn" data-cat="contendas">Divindades do Conflito</button>
+            <button class="cat-btn" data-cat="locais">Locais Sagrados</button>
+            <button class="cat-btn" data-cat="fontes">Fontes Acadêmicas</button>
+          </nav>
+          <div class="codex-list-col">
+            <input type="text" id="codex-search" placeholder="Buscar no Codex..." class="codex-search-input">
+            <ul id="codex-entry-list" class="codex-entry-list"></ul>
+          </div>
+          <article id="codex-detail" class="codex-detail-col">
+            <div class="codex-empty-state">Selecione uma divindade ou local para ler a fundamentação histórica e mitológica.</div>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controles de Toque para Mobile / Tablet -->
+    <div id="virtual-controls" class="virtual-controls">
+      <div class="dpad">
+        <button id="vbtn-left" class="vbtn">◀</button>
+        <button id="vbtn-right" class="vbtn">▶</button>
+      </div>
+      <div class="vbtn-actions">
+        <button id="vbtn-action" class="vbtn action-btn">Ação [E]</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts do Jogo como Módulos ES6 -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
