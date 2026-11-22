@@ -18,9 +18,36 @@
     <!-- Overlay de HUD (Superior) -->
     <header id="game-hud">
       <div class="hud-left">
-        <span id="hud-act">ATO I</span>
-        <span class="hud-sep">·</span>
-        <span id="hud-scene">Cena 1: A Reivindicação</span>
+        <!-- Status do Personagem Conforme Referência Artística (Retrato Circular + Barras HP/MP) -->
+        <div id="character-status" class="character-status">
+          <div class="portrait-ring">
+            <div class="portrait-avatar horus-avatar" title="Hórus Jovem (Filho de Osíris e Ísis)">🦅</div>
+          </div>
+          <div class="status-bars-group">
+            <!-- Barra de Vida Vermelha -->
+            <div class="bar-container hp-container" title="Vida de Hórus">
+              <div class="bar-label">VIDA</div>
+              <div class="bar-frame">
+                <div id="hp-fill" class="bar-fill hp-fill" style="width: 100%;"></div>
+              </div>
+              <span id="hp-text" class="bar-text">100/100</span>
+            </div>
+            <!-- Barra de Energia Azul (Proteção de Ísis) -->
+            <div class="bar-container mp-container" title="Energia / Proteção Divina de Ísis">
+              <div class="bar-label">LUZ</div>
+              <div class="bar-frame">
+                <div id="mp-fill" class="bar-fill mp-fill" style="width: 100%;"></div>
+              </div>
+              <span id="mp-text" class="bar-text">100/100</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-title-tag">
+          <span id="hud-act">ATO I</span>
+          <span class="hud-sep">·</span>
+          <span id="hud-scene">Cena 1: A Reivindicação</span>
+        </div>
       </div>
       <div class="hud-right">
         <button id="btn-codex" class="hud-btn" title="Abrir Codex (Tecla C)">
@@ -107,7 +134,10 @@
         <button id="vbtn-right" class="vbtn">▶</button>
       </div>
       <div class="vbtn-actions">
+        <button id="vbtn-jump" class="vbtn action-btn">Pulo [W]</button>
         <button id="vbtn-action" class="vbtn action-btn">Ação [E]</button>
+        <button id="vbtn-attack" class="vbtn action-btn combat-btn">Ataque [J]</button>
+        <button id="vbtn-guard" class="vbtn action-btn combat-btn">Escudo [K]</button>
       </div>
     </div>
   </div>

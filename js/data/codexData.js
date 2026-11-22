@@ -154,5 +154,51 @@ export const CODEX_DATA = [
     family: 'Documento primário.',
     contendas: 'Fonte primordial de diálogos, enredo, vereditos e provas do jogo ENNEAD.',
     sources: 'Chester Beatty Library / Edições acadêmicas de Gardiner & Broze.'
+  },
+
+  // EXPANSÃO: PRIMEIRA FASE — O TRONO INTERROMPIDO
+  {
+    id: 'horus_young',
+    name: 'Hórus Jovem (Harpokrates)',
+    icon: '🪶',
+    category: 'contendas',
+    subtitle: 'O Herdeiro nos Pântanos do Delta',
+    who: 'A personificação de Hórus em sua infância e juventude, protegido por Ísis contra os perigos e conspirações de Seth entre os juncos de Chemmis. Representado na tradição clássica com o dedo aos lábios ou como jovem príncipe guerreiro.',
+    family: 'Filho de Ísis e Osíris.',
+    contendas: 'Fase inicial de sobrevivência e aprendizado da sabedoria sagrada e artes da coragem antes da apresentação de sua reivindicação ao tribunal de Heliópolis.',
+    sources: 'Textos das Pirâmides, Papiro Chester Beatty I, UCL Digital Egypt.'
+  },
+  {
+    id: 'chemmis_sanctuary',
+    name: 'Quemis (Akh-bity)',
+    icon: '🌿',
+    category: 'locais',
+    subtitle: 'O Refúgio Sagrado do Delta',
+    who: 'Ilha flutuante mítica e região pantanosa de papiros no Baixo Egito, onde a deusa Ísis escondeu o infante Hórus após o assassinato de Osíris, criando-o a salvo dos espiões de Seth.',
+    family: 'Santuário de Ísis e Hórus.',
+    contendas: 'Ponto de partida da primeira fase jogável de ENNEAD: o refúgio das águas e berço da linhagem divina restaurada.',
+    sources: 'Heródoto (Histórias II), Papiro de Turim, UCL Digital Egypt.'
+  },
+  {
+    id: 'crocodile_sobek',
+    name: 'Feras do Nilo (Crocodilo Sagrado)',
+    icon: '🐊',
+    category: 'contendas',
+    subtitle: 'Os Perigos Naturais do Delta',
+    who: 'Os crocodilos do rio Nilo, predadores ancestrais temidos e respeitados na ecologia egípcia antiga, associados tanto ao deus Sobek quanto aos perigos mortais enfrentados pelos viajantes nos pântanos.',
+    family: 'Fauna do Nilo / Manifestação de forças primitivas.',
+    contendas: 'Primeiro confronto de sobrevivência de Hórus jovem, superado através da esquiva, do bastão e do escudo protetor de luz divina concedido por Ísis.',
+    sources: 'Zoologia Histórica do Antigo Egito / British Museum.'
+  },
+  {
+    id: 'scroll_chemmis',
+    name: 'O Pergaminho de Quemis',
+    icon: '🏺',
+    category: 'fontes',
+    subtitle: 'Registro Antigo do Primeiro Refúgio',
+    who: 'Rolo de papiro sagrado resgatado no antigo altar de Ísis, contendo o registro do voto de proteção materna e o direito inalienável do filho de Osíris de herdar a coroa das Duas Terras.',
+    family: 'Relíquia da Linhagem de Osíris.',
+    contendas: 'Primeiro documento colecionável resgatado na fase "O Trono Interrompido".',
+    sources: 'Documento-codex-ENNEAD (Seção 6).'
   }
 ];
