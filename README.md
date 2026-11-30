@@ -43,7 +43,7 @@ Jogo-Jefferson/
     │   ├── player.js            # Controlador do jogador (Hórus / Seth / Ísis)
     │   └── npc.js               # NPCs com detecção de proximidade e balões de ação [E]
     ├── graphics/
-    │   ├── sprites.js           # Sprites procedurais em pixel art 16-bit (Hórus, Seth, Rá, Thoth, etc.)
+    │   ├── sprites.js           # Animações em PNG de Hórus e sprites procedurais dos demais personagens
     │   └── renderer.js          # Renderizador de templos, colunas de lótus e partículas
     ├── scenes/
     │   ├── scene.js             # Interface base de cenas

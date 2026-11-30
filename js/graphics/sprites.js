@@ -4,9 +4,28 @@
  */
 import { CONFIG } from '../config.js';
 
+function loadHorusFrames(prefix, count) {
+  return Array.from({ length: count }, (_, index) => {
+    const image = new Image();
+    const path = `../../assets/sprites/horus/${prefix}_${index}.png`;
+    image.onerror = () => console.error(`Não foi possível carregar o sprite de Hórus: ${path}`);
+    image.src = new URL(path, import.meta.url).href;
+    return image;
+  });
+}
+
+const HORUS_FRAMES = {
+  idle: loadHorusFrames('idle', 5),
+  walk: loadHorusFrames('walk', 6),
+  jump: loadHorusFrames('jump', 5),
+  combat: loadHorusFrames('combat', 5)
+};
+
 export const Sprites = {
   // HÓRUS (Falcão Real / Jovem Príncipe)
   drawHorus(ctx, x, y, frame = 0, facingRight = true) {
+    if (this.drawHorusArtwork(ctx, x, y, frame, facingRight, 'IDLE')) return;
+
     ctx.save();
     ctx.translate(x, y);
     if (!facingRight) ctx.scale(-1, 1);
@@ -70,6 +89,46 @@ export const Sprites = {
     ctx.fillRect(-1, -67 + bob, 2, 4);
 
     ctx.restore();
+  },
+
+  drawHorusArtwork(ctx, x, y, frame, facingRight, state, actionTimer = 0) {
+    let frames;
+    let index;
+
+    if (state === 'ATTACK') {
+      frames = HORUS_FRAMES.combat;
+      const progress = Math.max(0, Math.min(1, (0.28 - actionTimer) / 0.28));
+      index = Math.min(frames.length - 1, Math.floor(progress * frames.length));
+    } else if (state === 'WALK' || state === 'RUN') {
+      frames = HORUS_FRAMES.walk;
+      index = Math.floor(frame) % frames.length;
+    } else if (state === 'JUMP' || state === 'FALL' || state === 'DODGE') {
+      frames = HORUS_FRAMES.jump;
+      index = state === 'FALL' ? 3 : Math.floor(frame * 1.5) % frames.length;
+    } else {
+      frames = HORUS_FRAMES.idle;
+      const idlePose = [0, 1, 2, 4];
+      index = state === 'GUARD' ? 4 : idlePose[Math.floor(frame / 5) % idlePose.length];
+    }
+
+    const image = frames[index];
+    if (!image.complete || image.naturalWidth === 0) return false;
+
+    const height = 76;
+    const width = image.naturalWidth * height / image.naturalHeight;
+
+    ctx.save();
+    ctx.translate(x, y);
+    if (!facingRight) ctx.scale(-1, 1);
+
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.4)';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 11, 4, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.drawImage(image, -width / 2, -height, width, height);
+    ctx.restore();
+    return true;
   },
 
   // SETH (Animal do Deserto / Sha Vermelho)

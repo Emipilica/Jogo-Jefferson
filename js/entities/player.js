@@ -287,6 +287,16 @@ export class Player extends Entity {
 
   // RENDERIZADOR COMPLETO DE HÓRUS JOVEM EM PIXEL ART 16-BIT
   renderYoungHorus(ctx) {
+    if (Sprites.drawHorusArtwork(
+      ctx,
+      this.x,
+      this.y,
+      this.animTimer,
+      this.facingRight,
+      this.state,
+      this.actionTimer
+    )) return;
+
     ctx.save();
     ctx.translate(this.x, this.y);
     if (!this.facingRight) ctx.scale(-1, 1);
