@@ -17,19 +17,33 @@
 
     <!-- HUD SUPERIOR (Imagens 2 e 3) -->
     <header id="game-hud">
-      <!-- Status do Jogador: Hórus (Vida Vermelha, Poder Azul e Retrato Circular) -->
-      <div class="player-status-container">
-        <div class="hud-portrait-circle" title="Hórus - O Herdeiro Legítimo">
-          <div class="portrait-avatar horus-portrait"></div>
+      <!-- Status do Jogador: Hórus (Retrato Circular + Barras HP/MP) -->
+      <div id="character-status" class="player-status-container character-status hud-left">
+        <div class="hud-portrait-circle portrait-ring" title="Hórus - O Herdeiro Legítimo">
+          <div class="portrait-avatar horus-portrait horus-avatar" title="Hórus Jovem">🦅</div>
         </div>
-        <div class="hud-bars">
+        <div class="hud-bars status-bars-group">
           <div class="hud-name-label">HÓRUS</div>
-          <div class="hud-bar-frame hp-frame">
-            <div id="player-hp-bar" class="hud-bar-fill hp-fill" style="width: 100%;"></div>
+          <div class="bar-container hp-container" title="Vida de Hórus">
+            <div class="bar-label">VIDA</div>
+            <div class="hud-bar-frame bar-frame hp-frame">
+              <div id="hp-fill" class="hud-bar-fill bar-fill hp-fill" style="width: 100%;"></div>
+            </div>
+            <span id="hp-text" class="bar-text">100/100</span>
           </div>
-          <div class="hud-bar-frame mp-frame">
-            <div id="player-mp-bar" class="hud-bar-fill mp-fill" style="width: 100%;"></div>
+          <div class="bar-container mp-container" title="Energia / Proteção Divina de Ísis">
+            <div class="bar-label">LUZ</div>
+            <div class="hud-bar-frame bar-frame mp-frame">
+              <div id="mp-fill" class="hud-bar-fill bar-fill mp-fill" style="width: 100%;"></div>
+            </div>
+            <span id="mp-text" class="bar-text">100/100</span>
           </div>
+        </div>
+
+        <div class="hud-title-tag">
+          <span id="hud-act">ATO I</span>
+          <span class="hud-sep">·</span>
+          <span id="hud-scene">Cena 1: A Reivindicação</span>
         </div>
       </div>
 
@@ -197,7 +211,10 @@
         <button id="vbtn-right" class="vbtn">▶</button>
       </div>
       <div class="vbtn-actions">
+        <button id="vbtn-jump" class="vbtn action-btn">Pulo [W]</button>
         <button id="vbtn-action" class="vbtn action-btn">Ação [E]</button>
+        <button id="vbtn-attack" class="vbtn action-btn combat-btn">Ataque [J]</button>
+        <button id="vbtn-guard" class="vbtn action-btn combat-btn">Escudo [K]</button>
       </div>
     </div>
   </div>

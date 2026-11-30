@@ -74,14 +74,14 @@ body {
 }
 
 /* Status do Jogador (Hórus) - Topo Esquerdo */
-.player-status-container {
+.player-status-container, .character-status {
   display: flex;
   align-items: center;
   gap: 8px;
   pointer-events: auto;
 }
 
-.hud-portrait-circle {
+.hud-portrait-circle, .portrait-ring {
   width: 44px;
   height: 44px;
   border-radius: 50%;
@@ -95,6 +95,11 @@ body {
   overflow: hidden;
 }
 
+.horus-avatar {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
 .portrait-avatar.horus-portrait::after {
   content: '🦅';
   font-size: 24px;
@@ -105,7 +110,7 @@ body {
   font-size: 24px;
 }
 
-.hud-bars {
+.hud-bars, .status-bars-group {
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -119,9 +124,23 @@ body {
   text-shadow: 1px 1px 3px #000;
 }
 
-.hud-bar-frame {
+.bar-container {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bar-label {
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: var(--royal-gold);
+  width: 28px;
+  letter-spacing: 0.5px;
+}
+
+.hud-bar-frame, .bar-frame {
   height: 10px;
-  width: 120px;
+  width: 110px;
   background: rgba(15, 23, 42, 0.85);
   border: 1.5px solid var(--sand-gold);
   border-radius: 2px;
@@ -129,19 +148,51 @@ body {
   box-shadow: inset 0 0 4px #000;
 }
 
-.hud-bar-fill {
+.hud-bar-fill, .bar-fill {
   height: 100%;
   transition: width 0.25s ease;
 }
 
 .hp-fill {
-  background: linear-gradient(180deg, #ef4444 0%, #b91c1c 100%);
+  background: linear-gradient(90deg, #991b1b 0%, #dc2626 70%, #f87171 100%);
   box-shadow: 0 0 8px rgba(239, 68, 68, 0.7);
 }
 
 .mp-fill {
-  background: linear-gradient(180deg, #38bdf8 0%, #1d4ed8 100%);
+  background: linear-gradient(90deg, #1e40af 0%, #2563eb 70%, #38bdf8 100%);
   box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+}
+
+.bar-text {
+  font-size: 0.55rem;
+  color: #cbd5e1;
+  font-family: monospace;
+  min-width: 44px;
+}
+
+.hud-title-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 6px;
+  border-left: 1px solid rgba(229, 179, 82, 0.3);
+  padding-left: 10px;
+}
+
+#hud-act {
+  color: var(--royal-gold);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 3px #000;
+}
+
+.hud-sep {
+  color: var(--sand-gold);
+}
+
+#hud-scene {
+  color: #d1d5db;
+  font-size: 0.85rem;
 }
 
 /* Barra de Boss (SETE) - Imagens 2 e 3 */
@@ -783,6 +834,13 @@ body {
   font-size: 11px;
 }
 
+.combat-btn {
+  background: rgba(139, 38, 18, 0.85);
+  border-color: #ef4444;
+  color: #fef08a;
+}
+
+/* Utilitários */
 .hidden {
   display: none !important;
 }

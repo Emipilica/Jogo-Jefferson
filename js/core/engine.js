@@ -50,19 +50,25 @@ export class Engine {
   loop(currentTime) {
     if (!this.isRunning) return;
 
-    // Calcula Delta Time em segundos (com teto para evitar saltos ao trocar de aba)
-    const dt = Math.min((currentTime - this.lastTime) / 1000, 0.1);
-    this.lastTime = currentTime;
+    try {
+      // Calcula Delta Time em segundos (com teto para evitar saltos ao trocar de aba)
+      const dt = Math.min((currentTime - this.lastTime) / 1000, 0.1);
+      this.lastTime = currentTime;
 
-    if (!this.paused) {
-      this.update(dt);
-      this.render();
+      if (!this.paused) {
+        this.update(dt);
+        this.render();
+      }
+
+      // Limpa buffer de inputs de único clique no fim do ciclo
+      Input.update();
+    } catch (err) {
+      console.error('⚠️ [ENNEAD Engine] Erro capturado no loop:', err);
+    } finally {
+      if (this.isRunning) {
+        requestAnimationFrame((t) => this.loop(t));
+      }
     }
-
-    // Limpa buffer de inputs de único clique no fim do ciclo
-    Input.update();
-
-    requestAnimationFrame((t) => this.loop(t));
   }
 
   update(dt) {

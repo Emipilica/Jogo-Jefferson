@@ -170,6 +170,12 @@ export const CODEX_DATA = [
     name: 'HATHOR',
     title: 'SENHORA DO CÉU, AMOR E CURA',
     icon: '🐄',
+    category: 'contendas',
+    subtitle: 'Senhora do Céu, Amor e Cura',
+    who: 'Deusa da fertilidade, da maternidade, da dança, da música e da doçura da vida. É também a "Senhora da Vida" adorada em todo o Egito.',
+    family: 'Filha/Olho de Rá, mãe e consorte simbólica do governante.',
+    contendas: 'No Chester Beatty I, salva Hórus após Seth ter arrancado seus olhos, curando sua visão no oásis aplicando leite de gazela milagroso. Também apazigua a ira de Rá quando este se ofende com Babai.',
+    sources: 'Mito da Vaca Celestial, Papiro Chester Beatty I, Global Egyptian Museum.',
     tradition: 'Dendera / Tebas',
     source: 'Mito da Vaca Celestial, Papiro Chester Beatty I',
     period: 'Do Período Tinita à Época Romana',
@@ -197,6 +203,12 @@ export const CODEX_DATA = [
     name: 'SEKHMET',
     title: 'A PODEROSA E FÚRIA SOLAR',
     icon: '🦁',
+    category: 'contendas',
+    subtitle: 'A Poderosa e Fúria Solar',
+    who: 'A deusa-leoa de terrível força bélica, defensora feroz de Rá e destruidora implacável dos inimigos da ordem cósmica.',
+    family: 'Esposa de Ptah em Mênfis, mãe de Nefertum, manifestação feroz do Olho de Rá.',
+    contendas: 'Simboliza a força destruidora irresistível enviada pelo deus solar no Mito da Vaca Celestial, que precisou ser embriagada com cerveja vermelha para poupar a humanidade.',
+    sources: 'Mito da Destruição da Humanidade, Global Egyptian Museum.',
     tradition: 'Mênfis / Heliópolis',
     source: 'Mito da Destruição da Humanidade',
     period: 'Antigo Império até o Período Tardio',
@@ -218,5 +230,168 @@ export const CODEX_DATA = [
       iconografia: 'Mulher com imponente cabeça de leoa, sobre a qual repousa o disco solar e a serpente Uraeus, vestindo túnica carmesim.',
       curiosidades: 'Os médicos e cirurgiões do Egito Antigo eram frequentemente sacerdotes de Sekhmet, pois acreditava-se que aquela que controlava as pragas e pestes era a única capaz de curá-las.'
     }
+  },
+  {
+    id: 'chester-beatty',
+    name: 'Papiro Chester Beatty I',
+    title: 'A FONTE PRIMÁRIA DAS CONTENDAS',
+    icon: '📜',
+    category: 'fontes',
+    subtitle: 'XX Dinastia, Período Raméssida',
+    who: 'O manuscrito em escrita hierática mais extenso e completo sobrevivente com a narrativa contínua das Contendas de Hórus e Seth. Preservado na Biblioteca Chester Beatty em Dublin.',
+    family: 'Documento primário.',
+    contendas: 'Fonte primordial de diálogos, enredo, vereditos e provas do jogo ENNEAD.',
+    sources: 'Chester Beatty Library / Edições acadêmicas de Gardiner & Broze.',
+    tradition: 'Tebas / Deir el-Medina',
+    source: 'Chester Beatty Library (Dublin)',
+    period: 'XX Dinastia (c. 1150 a.C.)',
+    quote: '"Eis o relato do julgamento de Hórus e Seth perante o Mestre do Universo."',
+    attributes: [
+      { icon: '📜', label: 'Papiro Hierático' },
+      { icon: '⚖️', label: '80 Anos de Disputa' },
+      { icon: '🏛️', label: 'Tribunal da Enéade' },
+      { icon: '👑', label: 'Sucessão Real' }
+    ],
+    relationships: [
+      'Registrado por escribas reais raméssidas',
+      'Principal fonte histórica de ENNEAD'
+    ],
+    tabs: {
+      sobre: 'O manuscrito em escrita hierática mais extenso e completo sobrevivente com a narrativa contínua das Contendas de Hórus e Seth. Preservado na Biblioteca Chester Beatty em Dublin.',
+      papel: 'Fonte primordial de diálogos, enredo, vereditos e provas do jogo ENNEAD.',
+      iconografia: 'Rolos de papiro amarelado com escrita cursiva hierática em tinta preta e títulos em rubro.',
+      curiosidades: 'Descoberto na aldeia de operários e escribas de Deir el-Medina, em Tebas ocidental.'
+    }
+  },
+
+  // EXPANSÃO: PRIMEIRA FASE — O TRONO INTERROMPIDO
+  {
+    id: 'horus_young',
+    name: 'Hórus Jovem (Harpokrates)',
+    title: 'O HERDEIRO NOS PÂNTANOS DO DELTA',
+    icon: '🪶',
+    category: 'contendas',
+    subtitle: 'O Herdeiro nos Pântanos do Delta',
+    who: 'A personificação de Hórus em sua infância e juventude, protegido por Ísis contra os perigos e conspirações de Seth entre os juncos de Chemmis. Representado na tradição clássica com o dedo aos lábios ou como jovem príncipe guerreiro.',
+    family: 'Filho de Ísis e Osíris.',
+    contendas: 'Fase inicial de sobrevivência e aprendizado da sabedoria sagrada e artes da coragem antes da apresentação de sua reivindicação ao tribunal de Heliópolis.',
+    sources: 'Textos das Pirâmides, Papiro Chester Beatty I, UCL Digital Egypt.',
+    tradition: 'Delta (Chemmis / Akh-bity)',
+    source: 'Textos das Pirâmides, Papiro Chester Beatty I',
+    period: 'Antigo Império à Época Greco-Romana',
+    quote: '"Minha mãe Ísis teceu o manto de minha proteção entre as águas secretas." — Hórus',
+    attributes: [
+      { icon: '🌿', label: 'Inocência & Coragem' },
+      { icon: '🛡️', label: 'Escudo de Ísis' },
+      { icon: '🦯', label: 'Bastão de Lótus' },
+      { icon: '☀️', label: 'Linhagem Solar' }
+    ],
+    relationships: [
+      'Filho de Ísis e Osíris',
+      'Alvo das perseguições de Seth'
+    ],
+    tabs: {
+      sobre: 'A personificação de Hórus em sua infância e juventude, protegido por Ísis contra os perigos e conspirações de Seth entre os juncos de Chemmis. Representado na tradição clássica com o dedo aos lábios ou como jovem príncipe guerreiro.',
+      papel: 'Fase inicial de sobrevivência e aprendizado da sabedoria sagrada e artes da coragem antes da apresentação de sua reivindicação ao tribunal de Heliópolis.',
+      iconografia: 'Jovem príncipe com a trança lateral da infância real, portando o bastão e envolto pela aura dourada da magia materna.',
+      curiosidades: 'Na época greco-romana, Harpokrates era venerado com o dedo indicador sobre os lábios, interpretado erroneamente pelos gregos como um símbolo de silêncio místico.'
+    }
+  },
+  {
+    id: 'chemmis_sanctuary',
+    name: 'Quemis (Akh-bity)',
+    title: 'O REFÚGIO SAGRADO DO DELTA',
+    icon: '🌿',
+    category: 'locais',
+    subtitle: 'O Refúgio Sagrado do Delta',
+    who: 'Ilha flutuante mítica e região pantanosa de papiros no Baixo Egito, onde a deusa Ísis escondeu o infante Hórus após o assassinato de Osíris, criando-o a salvo dos espiões de Seth.',
+    family: 'Santuário de Ísis e Hórus.',
+    contendas: 'Ponto de partida da primeira fase jogável de ENNEAD: o refúgio das águas e berço da linhagem divina restaurada.',
+    sources: 'Heródoto (Histórias II), Papiro de Turim, UCL Digital Egypt.',
+    tradition: 'Baixo Egito (Pântanos do Nilo)',
+    source: 'Papiro de Turim, Heródoto, UCL Digital Egypt',
+    period: 'Mítico / Tradição Pré-Dinástica',
+    quote: '"Entre os canaviais que o vento não curva, o falcão aguarda a hora de seu voo."',
+    attributes: [
+      { icon: '🌊', label: 'Águas Sagradas' },
+      { icon: '🌿', label: 'Juncos de Papiro' },
+      { icon: '🏺', label: 'Altar de Ísis' },
+      { icon: '🛡️', label: 'Santuário Oculto' }
+    ],
+    relationships: [
+      'Berço secreto de Hórus',
+      'Santuário mágico de Ísis'
+    ],
+    tabs: {
+      sobre: 'Ilha flutuante mítica e região pantanosa de papiros no Baixo Egito, onde a deusa Ísis escondeu o infante Hórus após o assassinato de Osíris, criando-o a salvo dos espiões de Seth.',
+      papel: 'Ponto de partida da primeira fase jogável de ENNEAD: o refúgio das águas e berço da linhagem divina restaurada.',
+      iconografia: 'Labirinto aquático verdejante cercado por altas hastes de papiro e flores de lótus, iluminado pela névoa da aurora.',
+      curiosidades: 'Segundo a lenda contada a Heródoto, Quemis era uma ilha que flutuava nas águas do lago de Buto para fugir de qualquer invasor.'
+    }
+  },
+  {
+    id: 'crocodile_sobek',
+    name: 'Feras do Nilo (Crocodilo Sagrado)',
+    title: 'OS PERIGOS NATURAIS DO DELTA',
+    icon: '🐊',
+    category: 'contendas',
+    subtitle: 'Os Perigos Naturais do Delta',
+    who: 'Os crocodilos do rio Nilo, predadores ancestrais temidos e respeitados na ecologia egípcia antiga, associados tanto ao deus Sobek quanto aos perigos mortais enfrentados pelos viajantes nos pântanos.',
+    family: 'Fauna do Nilo / Manifestação de forças primitivas.',
+    contendas: 'Primeiro confronto de sobrevivência de Hórus jovem, superado através da esquiva, do bastão e do escudo protetor de luz divina concedido por Ísis.',
+    sources: 'Zoologia Histórica do Antigo Egito / British Museum.',
+    tradition: 'Fauna do Nilo / Tradição de Sobek',
+    source: 'Zoologia Histórica do Antigo Egito, British Museum',
+    period: 'Todas as Dinastias',
+    quote: '"Nas águas calmas repousa o terror verdejante do Nilo."',
+    attributes: [
+      { icon: '🐊', label: 'Força Primitiva' },
+      { icon: '🌊', label: 'Predador Aquático' },
+      { icon: '⚡', label: 'Fúria Repentina' },
+      { icon: '🛡️', label: 'Armadura de Escamas' }
+    ],
+    relationships: [
+      'Habitantes selvagens do Delta',
+      'Associados misticamente ao deus Sobek'
+    ],
+    tabs: {
+      sobre: 'Os crocodilos do rio Nilo, predadores ancestrais temidos e respeitados na ecologia egípcia antiga, associados tanto ao deus Sobek quanto aos perigos mortais enfrentados pelos viajantes nos pântanos.',
+      papel: 'Primeiro confronto de sobrevivência de Hórus jovem, superado através da esquiva, do bastão e do escudo protetor de luz divina concedido por Ísis.',
+      iconografia: 'Grande réptil anfíbio com dorso blindado de escamas escuras, garras afiadas e mandíbulas devastadoras.',
+      curiosidades: 'Em locais como Kom Ombo e Fayum, crocodilos eram reverenciados em templos, mumificados e adornados com joias de ouro.'
+    }
+  },
+  {
+    id: 'scroll_chemmis',
+    name: 'O Pergaminho de Quemis',
+    title: 'REGISTRO ANTIGO DO PRIMEIRO REFÚGIO',
+    icon: '🏺',
+    category: 'fontes',
+    subtitle: 'Registro Antigo do Primeiro Refúgio',
+    who: 'Rolo de papiro sagrado resgatado no antigo altar de Ísis, contendo o registro do voto de proteção materna e o direito inalienável do filho de Osíris de herdar a coroa das Duas Terras.',
+    family: 'Relíquia da Linhagem de Osíris.',
+    contendas: 'Primeiro documento colecionável resgatado na fase "O Trono Interrompido".',
+    sources: 'Documento-codex-ENNEAD (Seção 6).',
+    tradition: 'Memória Sagrada de Ísis',
+    source: 'Documento-codex-ENNEAD (Seção 6)',
+    period: 'XX Dinastia / Papiro Mitológico',
+    quote: '"Que aquele que ler estas palavras saiba que a verdade nunca se afoga nas águas da mentira."',
+    attributes: [
+      { icon: '📜', label: 'Papiro Antigo' },
+      { icon: '🪶', label: 'Palavras de Ísis' },
+      { icon: '⚖️', label: 'Direito ao Trono' },
+      { icon: '✧', label: 'Relíquia' }
+    ],
+    relationships: [
+      'Escrito por Ísis durante o exílio de Hórus',
+      'Testemunho da sucessão legítima'
+    ],
+    tabs: {
+      sobre: 'Rolo de papiro sagrado resgatado no antigo altar de Ísis, contendo o registro do voto de proteção materna e o direito inalienável do filho de Osíris de herdar a coroa das Duas Terras.',
+      papel: 'Primeiro documento colecionável resgatado na fase "O Trono Interrompido".',
+      iconografia: 'Rolo atado com cordel de linho e selo de cera com o emblema do nó de Ísis (Tyet).',
+      curiosidades: 'Os pergaminhos colecionáveis no jogo liberam notas pedagógicas sobre ritos e tradições do Reino Novo.'
+    }
+  }
   }
 ];

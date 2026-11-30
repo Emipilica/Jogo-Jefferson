@@ -52,12 +52,13 @@ export class IntroScene extends Scene {
   update(dt) {
     this.timer += dt;
 
-    if (Input.isActionJustPressed('INTERACT')) {
+    if (Input.isActionJustPressed('INTERACT') || Input.isActionJustPressed('JUMP')) {
       Sound.playInteract();
-      this.currentPanel++;
-      if (this.currentPanel >= this.panels.length) {
+      if (this.currentPanel >= this.panels.length - 1) {
         Scenes.goTo('Act1');
+        return;
       }
+      this.currentPanel++;
     }
 
     if (Input.isActionJustPressed('MENU')) {
@@ -67,7 +68,9 @@ export class IntroScene extends Scene {
   }
 
   render(ctx) {
-    const panel = this.panels[this.currentPanel];
+    const validIdx = Math.min(Math.max(0, this.currentPanel), this.panels.length - 1);
+    const panel = this.panels[validIdx];
+    if (!panel) return;
 
     // Fundo de parede de arenito entalhada
     ctx.fillStyle = '#1c1710';
