@@ -1,6 +1,6 @@
 /**
  * ENNEAD - Menu Principal / Tela de Título Cinematográfica
- * Rigorosamente conforme a Seção 4 do Documento de Especificação
+ * Redesenhada com estética egípcia clássica (Pirâmides, Nilo, Busto de Hórus e Moldura Dourada)
  */
 import { Scene } from './scene.js';
 import { CONFIG } from '../config.js';
@@ -8,6 +8,7 @@ import { Input } from '../core/input.js';
 import { Sound } from '../core/sound.js';
 import { Storage } from '../core/storage.js';
 import { Scenes } from './sceneManager.js';
+import { Codex } from '../systems/codex.js';
 import { EnvironmentSprites } from '../graphics/environmentSprites.js';
 
 export class MenuScene extends Scene {
@@ -16,8 +17,11 @@ export class MenuScene extends Scene {
     this.options = [
       { text: 'NOVO JOGO', action: () => this.startNewGame() },
       { text: 'CONTINUAR', action: () => this.continueGame() },
-      { text: 'OPÇÕES', action: () => this.openOptions() },
-      { text: 'SAIR', action: () => this.exitGame() },
+      { text: 'TRIBUNAL DE RÁ (ATO I)', action: () => Scenes.goTo('Act1') },
+      { text: 'CODEX DE DEUSES', action: () => Codex.open() },
+      { text: 'PRÓLOGO: REGISTRO DAS PAREDES', action: () => Scenes.goTo('Intro') },
+      { text: 'OPÇÕES & CONTROLES', action: () => this.openOptions() },
+      { text: 'SAIR', action: () => this.exitGame() }
     ];
     this.selectedIndex = 0;
     this.timer = 0;
@@ -36,8 +40,8 @@ export class MenuScene extends Scene {
 
     // Esconde HUD superior
     const hud = document.getElementById('game-hud');
-    const objBanner = document.getElementById('objective-banner');
     if (hud) hud.classList.add('hidden');
+    const objBanner = document.getElementById('objective-banner');
     if (objBanner) objBanner.classList.add('hidden');
 
     Sound.startAmbient();
@@ -45,8 +49,8 @@ export class MenuScene extends Scene {
 
   exit() {
     const hud = document.getElementById('game-hud');
-    const objBanner = document.getElementById('objective-banner');
     if (hud) hud.classList.remove('hidden');
+    const objBanner = document.getElementById('objective-banner');
     if (objBanner) objBanner.classList.remove('hidden');
   }
 
@@ -132,8 +136,8 @@ export class MenuScene extends Scene {
       const click = Input.lastClick;
       const centerX = CONFIG.VIRTUAL_WIDTH * 0.65;
       this.options.forEach((opt, idx) => {
-        const optY = 180 + idx * 34;
-        if (click.x >= centerX - 120 && click.x <= centerX + 120 && click.y >= optY - 18 && click.y <= optY + 12) {
+        const optY = 142 + idx * 26;
+        if (click.x >= centerX - 120 && click.x <= centerX + 120 && click.y >= optY - 14 && click.y <= optY + 14) {
           this.selectedIndex = idx;
           this.options[idx].action();
         }
@@ -142,9 +146,6 @@ export class MenuScene extends Scene {
   }
 
   render(ctx) {
-    const W = CONFIG.VIRTUAL_WIDTH;
-    const H = CONFIG.VIRTUAL_HEIGHT;
-
     // 1. PLANO DE FUNDO: PAISAGEM DO EGITO AO ENTARDECER
     this.renderDuskBackground(ctx);
 
@@ -208,18 +209,20 @@ export class MenuScene extends Scene {
     ctx.fillStyle = CONFIG.COLORS.ROYAL_GOLD;
     for (let i = 0; i < 25; i++) {
       const px = (W * 0.3 + (i * 37 + this.timer * 15)) % (W * 0.7);
-      const py = 50 + ((i * 23 + Math.sin(this.timer + i) * 15) % 180);
-      ctx.globalAlpha = 0.35 + (i % 3) * 0.2;
-      ctx.fillRect(px, py, 1.5, 1.5);
+      const py = 40 + ((i * 23 + this.timer * 8) % (H * 0.5));
+      const size = (i % 3 === 0) ? 2 : 1;
+      ctx.globalAlpha = 0.3 + Math.sin(this.timer * 2 + i) * 0.25;
+      ctx.fillRect(px, py, size, size);
     }
     ctx.globalAlpha = 1.0;
   }
 
   drawBackgroundPyramid(ctx, x, y, width, height, color) {
+    ctx.save();
     ctx.fillStyle = color;
     ctx.beginPath();
-    ctx.moveTo(x - width / 2, y);
-    ctx.lineTo(x, y - height);
+    ctx.moveTo(x, y - height);
+    ctx.lineTo(x - width / 2, y);
     ctx.lineTo(x + width / 2, y);
     ctx.closePath();
     ctx.fill();
@@ -232,6 +235,7 @@ export class MenuScene extends Scene {
     ctx.lineTo(x, y);
     ctx.closePath();
     ctx.fill();
+    ctx.restore();
   }
 
   // HÓRUS EM DESTAQUE NO LADO ESQUERDO
@@ -341,7 +345,7 @@ export class MenuScene extends Scene {
     ctx.restore();
   }
 
-  // Título ENNEAD e as 4 Opções do Menu
+  // Título ENNEAD e as Opções do Menu
   renderTitleAndOptions(ctx) {
     const W = CONFIG.VIRTUAL_WIDTH;
     const centerX = W * 0.65;
@@ -350,49 +354,45 @@ export class MenuScene extends Scene {
     ctx.textAlign = 'center';
 
     // 1. TÍTULO ENNEAD EM LETRAS SERIFADAS DOURADAS
-    ctx.font = '900 46px Cinzel, serif';
-
-    // Sombra profunda
+    ctx.font = '900 44px Cinzel, serif';
     ctx.fillStyle = '#070b14';
-    ctx.fillText('ENNEAD', centerX + 3, 75);
+    ctx.fillText('ENNEAD', centerX + 2, 66);
 
-    // Brilho pulsante
     const glow = Math.sin(this.timer * 3) * 4;
     ctx.shadowColor = 'rgba(249, 216, 119, 0.6)';
     ctx.shadowBlur = 10 + glow;
-    ctx.fillStyle = CONFIG.COLORS.ROYAL_GOLD;
-    ctx.fillText('ENNEAD', centerX, 72);
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillText('ENNEAD', centerX, 64);
     ctx.shadowBlur = 0;
 
+    // Olho alado de Hórus sob o título
+    this.drawEyeUnderline(ctx, centerX, 78);
+
     // Subtítulo
-    ctx.font = 'bold 12px Cinzel, serif';
+    ctx.font = 'bold 10px Cinzel, serif';
     ctx.fillStyle = CONFIG.COLORS.SAND_GOLD;
-    ctx.letterSpacing = '2px';
+    ctx.letterSpacing = '1.5px';
     ctx.fillText('AS CONTENDAS DE HÓRUS E SETH', centerX, 96);
 
-    ctx.font = 'italic 9px serif';
+    ctx.font = 'italic 8px serif';
     ctx.fillStyle = '#cbd5e1';
     ctx.letterSpacing = '0px';
-    ctx.fillText('Adaptação Educativa do Papiro Chester Beatty I (XX Dinastia Raméssida)', centerX, 112);
+    ctx.fillText('Adaptação Educativa do Papiro Chester Beatty I (XX Dinastia Raméssida)', centerX, 108);
 
-    // 2. SÍMBOLO DECORATIVO EGÍPCIO (Olho de Hórus / Disco Alado)
-    ctx.font = '18px serif';
-    ctx.fillText('𓅃  𓂀  𓃩', centerX, 138);
-
-    // 3. EXATAMENTE AS 4 OPÇÕES DO MENU (Seção 4.2)
-    ctx.font = 'bold 13px Cinzel, serif';
+    // 2. OPÇÕES DO MENU
+    const startY = 132;
+    const spacing = 26;
 
     this.options.forEach((opt, idx) => {
-      const y = 180 + idx * 34;
+      const y = startY + idx * spacing;
       const isSelected = idx === this.selectedIndex;
 
-      if (isSelected) {
-        // Moldura dourada com iluminação destacada
-        const boxW = 220;
-        const boxH = 26;
-        const boxX = centerX - boxW / 2;
-        const boxY = y - 18;
+      const boxW = 230;
+      const boxH = 22;
+      const boxX = centerX - boxW / 2;
+      const boxY = y - 15;
 
+      if (isSelected) {
         ctx.fillStyle = 'rgba(229, 179, 82, 0.22)';
         ctx.fillRect(boxX, boxY, boxW, boxH);
         ctx.strokeStyle = CONFIG.COLORS.ROYAL_GOLD;
@@ -401,20 +401,22 @@ export class MenuScene extends Scene {
 
         // Cantoneiras douradas na opção selecionada
         ctx.fillStyle = CONFIG.COLORS.ROYAL_GOLD;
-        ctx.fillRect(boxX, boxY, 6, 2);
-        ctx.fillRect(boxX, boxY, 2, 6);
-        ctx.fillRect(boxX + boxW - 6, boxY, 6, 2);
-        ctx.fillRect(boxX + boxW - 2, boxY, 2, 6);
-        ctx.fillRect(boxX, boxY + boxH - 2, 6, 2);
-        ctx.fillRect(boxX, boxY + boxH - 6, 2, 6);
-        ctx.fillRect(boxX + boxW - 6, boxY + boxH - 2, 6, 2);
-        ctx.fillRect(boxX + boxW - 2, boxY + boxH - 6, 2, 6);
+        ctx.fillRect(boxX, boxY, 5, 2);
+        ctx.fillRect(boxX, boxY, 2, 5);
+        ctx.fillRect(boxX + boxW - 5, boxY, 5, 2);
+        ctx.fillRect(boxX + boxW - 2, boxY, 2, 5);
+        ctx.fillRect(boxX, boxY + boxH - 2, 5, 2);
+        ctx.fillRect(boxX, boxY + boxH - 5, 2, 5);
+        ctx.fillRect(boxX + boxW - 5, boxY + boxH - 2, 5, 2);
+        ctx.fillRect(boxX + boxW - 2, boxY + boxH - 5, 2, 5);
 
-        // Texto com destaque
+        // Texto destacado
         ctx.fillStyle = CONFIG.COLORS.ROYAL_GOLD;
+        ctx.font = 'bold 11px Cinzel, serif';
         ctx.fillText(`► ${opt.text} ◄`, centerX, y);
       } else {
         ctx.fillStyle = '#cbd5e1';
+        ctx.font = '600 11px Cinzel, serif';
         ctx.fillText(opt.text, centerX, y);
       }
     });
@@ -422,7 +424,44 @@ export class MenuScene extends Scene {
     // Rodapé de navegação
     ctx.font = '9px Cinzel, serif';
     ctx.fillStyle = '#94a3b8';
-    ctx.fillText('Navegue com [SETAS / W S] e confirme com [ENTER / ESPAÇO]', centerX, 330);
+    ctx.fillText('Navegue com [SETAS / W S] e confirme com [ENTER / ESPAÇO]', centerX, 332);
+
+    ctx.restore();
+  }
+
+  // Olho de Hórus alado sob o título ENNEAD
+  drawEyeUnderline(ctx, x, y) {
+    ctx.save();
+    ctx.strokeStyle = '#fbbf24';
+    ctx.lineWidth = 1.5;
+
+    // Linhas de asas laterais
+    ctx.beginPath();
+    ctx.moveTo(x - 90, y);
+    ctx.lineTo(x - 18, y);
+    ctx.moveTo(x + 18, y);
+    ctx.lineTo(x + 90, y);
+    ctx.stroke();
+
+    // Pequeno Olho Udjat no centro
+    ctx.beginPath();
+    ctx.moveTo(x - 10, y);
+    ctx.quadraticCurveTo(x, y - 6, x + 10, y);
+    ctx.quadraticCurveTo(x, y + 6, x - 10, y);
+    ctx.stroke();
+
+    ctx.fillStyle = '#fbbf24';
+    ctx.beginPath();
+    ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Espiral inferior do falcão
+    ctx.beginPath();
+    ctx.moveTo(x + 2, y + 5);
+    ctx.lineTo(x + 2, y + 10);
+    ctx.moveTo(x - 2, y + 5);
+    ctx.quadraticCurveTo(x - 5, y + 8, x - 4, y + 11);
+    ctx.stroke();
 
     ctx.restore();
   }

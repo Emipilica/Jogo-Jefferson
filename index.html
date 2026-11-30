@@ -10,20 +10,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=VT323&family=MedievalSharp&display=swap" rel="stylesheet">
 </head>
 <body>
-  <!-- Container do Jogo -->
+  <!-- Container Principal do Jogo em 16:9 -->
   <div id="game-container">
-    <!-- Canvas Principal do Jogo -->
+    <!-- Canvas de Renderização em Pixel Art -->
     <canvas id="gameCanvas" width="640" height="360"></canvas>
 
-    <!-- Overlay de HUD (Superior) -->
+    <!-- HUD SUPERIOR (Imagens 2 e 3) -->
     <header id="game-hud">
       <div class="hud-left">
         <!-- Status do Personagem Conforme Referência Artística (Retrato Circular + Barras HP/MP) -->
         <div id="character-status" class="character-status">
           <div class="portrait-ring">
-            <div class="portrait-avatar horus-avatar" title="Hórus Jovem (Filho de Osíris e Ísis)">
-              <img src="assets/sprites/horus/idle_0.png" alt="Hórus">
-            </div>
+            <div class="portrait-avatar horus-avatar" title="Hórus Jovem (Filho de Osíris e Ísis)">🦅</div>
           </div>
           <div class="status-bars-group">
             <!-- Barra de Vida Vermelha -->
@@ -42,6 +40,7 @@
               </div>
               <span id="mp-text" class="bar-text">100/100</span>
             </div>
+            <span id="mp-text" class="bar-text">100/100</span>
           </div>
         </div>
 
@@ -51,50 +50,88 @@
           <span id="hud-scene">Cena 1: A Reivindicação</span>
         </div>
       </div>
-      <div class="hud-right">
-        <button id="btn-codex" class="hud-btn" title="Abrir Codex (Tecla C)">
+
+      <!-- Barra de Boss: SETE (Quando em combate ou confronto - Imagem 2 e 3) -->
+      <div id="boss-hud" class="boss-status-container hidden">
+        <div class="boss-bars">
+          <div class="boss-name-label">SETE</div>
+          <div class="hud-bar-frame boss-frame">
+            <div id="boss-hp-bar" class="hud-bar-fill boss-fill" style="width: 100%;"></div>
+          </div>
+        </div>
+        <div class="hud-portrait-circle boss-circle" title="Sete - Deus da Tempestade e Força">
+          <div class="portrait-avatar seth-portrait"></div>
+        </div>
+      </div>
+
+      <!-- Controles Rápidos do HUD no Canto Superior Direito -->
+      <div class="hud-actions-right">
+        <button id="btn-codex" class="hud-btn" title="Codex de Deuses (Tecla C)">
           <span class="btn-icon">📜</span> CODEX
         </button>
         <button id="btn-sound" class="hud-btn" title="Alternar Som (Tecla M)">
           <span class="btn-icon">🔊</span>
         </button>
-        <button id="btn-menu" class="hud-btn" title="Menu Principal (Esc)">
-          <span class="btn-icon">⚙️</span>
+        <button id="btn-menu" class="hud-btn" title="Pausar / Menu (Esc)">
+          <span class="btn-icon">⏸</span>
         </button>
       </div>
     </header>
 
-    <!-- Indicador de Objetivo / Dica Contextual -->
-    <div id="objective-banner" class="objective-banner">
-      <span class="objective-icon">✧</span>
-      <span id="objective-text">Aproxime-se do Tribunal de Rá e apresente a reivindicação de Hórus</span>
+    <!-- Botão de Pular Cena / Diálogo (Imagem 4 - Topo Direito) -->
+    <div id="skip-prompt" class="skip-prompt-btn hidden">
+      <span class="key-badge">E</span> Pular
     </div>
 
-    <!-- Caixa de Diálogo Narrativa -->
+    <!-- Indicador de Notificação de Desbloqueio (Imagem 4 - Topo Direito) -->
+    <div id="unlock-card" class="unlock-card hidden">
+      <div class="unlock-banner-title">✧ NOVO PERSONAGEM DESBLOQUEADO ✧</div>
+      <div class="unlock-body">
+        <div class="unlock-diamond-frame">
+          <span id="unlock-icon" class="unlock-icon">📝</span>
+        </div>
+        <div class="unlock-text-group">
+          <h3 id="unlock-name">THOTH</h3>
+          <p id="unlock-subtitle">O DEUS DA SABEDORIA</p>
+          <small>Você agora pode acessar informações no Codex de Deuses.</small>
+        </div>
+      </div>
+      <div class="unlock-footer">
+        <span class="key-badge">E</span> PRESSIONE PARA ABRIR O CODEX
+      </div>
+    </div>
+
+    <!-- CAIXA DE DIÁLOGO E ESCOLHAS NARRATIVAS (Imagens 3 e 4) -->
     <div id="dialogue-box" class="dialogue-box hidden">
-      <div class="dialogue-header">
-        <div class="speaker-info">
-          <div id="speaker-avatar" class="speaker-avatar"></div>
-          <span id="speaker-name" class="speaker-name">Thoth</span>
+      <div class="dialogue-layout-flex">
+        <div class="dialogue-main-col">
+          <div class="dialogue-header">
+            <div class="speaker-info">
+              <span id="speaker-symbol" class="speaker-symbol">✧</span>
+              <span id="speaker-name" class="speaker-name">Thoth</span>
+            </div>
+            <div id="source-badge" class="source-badge badge-d">
+              [D] Documentado
+            </div>
+          </div>
+          <div class="dialogue-body">
+            <p id="dialogue-text" class="dialogue-text"></p>
+          </div>
+          <div class="dialogue-footer">
+            <span class="prompt-hint">Pressione [ESPAÇO / ENTER] para prosseguir ▼</span>
+          </div>
         </div>
-        <div id="source-badge" class="source-badge badge-d" title="Dado documentado no Papiro Chester Beatty I">
-          [D] Documentado
-        </div>
-      </div>
-      <div class="dialogue-body">
-        <p id="dialogue-text" class="dialogue-text"></p>
-      </div>
-      <div id="dialogue-choices" class="dialogue-choices hidden"></div>
-      <div class="dialogue-footer">
-        <span class="prompt-hint">Pressione [ESPAÇO / ENTER] para prosseguir ▼</span>
+
+        <!-- Coluna de Múltipla Escolha (Imagem 4 - Topo Esquerdo) -->
+        <div id="dialogue-choices" class="dialogue-choices-box hidden"></div>
       </div>
     </div>
 
-    <!-- Gaveta de Nota Educativa / Histórica -->
+    <!-- NOTA EDUCATIVA & HISTÓRICA -->
     <div id="educational-card" class="educational-card hidden">
       <div class="edu-card-header">
         <span class="edu-icon">🏺</span>
-        <span class="edu-title">Nota Educativa & Histórica</span>
+        <span class="edu-title">Fundamentação Histórica e Mitológica</span>
         <button id="edu-close" class="edu-close-btn">&times;</button>
       </div>
       <div id="edu-content" class="edu-content"></div>
@@ -103,33 +140,75 @@
       </div>
     </div>
 
-    <!-- Modal do Codex Mitológico -->
+    <!-- MODAL "CODEX DE DEUSES" (Exatamente como na Imagem 4) -->
     <div id="codex-modal" class="modal hidden">
-      <div class="codex-window">
-        <div class="modal-header">
-          <h2>📜 Codex do Egito Antigo</h2>
+      <div class="codex-deuses-window">
+        <!-- Cabeçalho do Codex -->
+        <div class="codex-top-bar">
+          <div class="codex-title-wrap">
+            <span class="book-icon">📖</span>
+            <h2>CODEX DE DEUSES</h2>
+          </div>
           <button id="codex-close" class="modal-close">&times;</button>
         </div>
-        <div class="codex-layout">
-          <nav class="codex-categories">
-            <button class="cat-btn active" data-cat="all">Todas as Entradas</button>
-            <button class="cat-btn" data-cat="eneade">Núcleo da Enéade</button>
-            <button class="cat-btn" data-cat="contendas">Divindades do Conflito</button>
-            <button class="cat-btn" data-cat="locais">Locais Sagrados</button>
-            <button class="cat-btn" data-cat="fontes">Fontes Acadêmicas</button>
-          </nav>
-          <div class="codex-list-col">
-            <input type="text" id="codex-search" placeholder="Buscar no Codex..." class="codex-search-input">
-            <ul id="codex-entry-list" class="codex-entry-list"></ul>
+
+        <!-- Layout em 3 Colunas da Imagem 4 -->
+        <div class="codex-three-columns">
+          <!-- Coluna 1: Lista Lateral de Deuses -->
+          <div class="col-gods-list">
+            <ul id="codex-gods-ul" class="gods-nav-list"></ul>
           </div>
-          <article id="codex-detail" class="codex-detail-col">
-            <div class="codex-empty-state">Selecione uma divindade ou local para ler a fundamentação histórica e mitológica.</div>
-          </article>
+
+          <!-- Coluna 2: Retrato em Moldura Diamante e Metadados -->
+          <div class="col-god-profile">
+            <div class="profile-diamond-card">
+              <div class="profile-avatar-box">
+                <div id="profile-big-avatar" class="big-avatar"></div>
+              </div>
+              <h3 id="profile-name">THOTH</h3>
+              <p id="profile-title">O DEUS DA SABEDORIA</p>
+
+              <!-- Tabela de Metadados Históricos -->
+              <div class="metadata-table">
+                <div class="meta-row">
+                  <span class="meta-label">TRADIÇÃO</span>
+                  <span id="meta-tradition" class="meta-val">Heliópolis (Enéade)</span>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-label">FONTE PRINCIPAL</span>
+                  <span id="meta-source" class="meta-val">Textos das Pirâmides</span>
+                </div>
+                <div class="meta-row">
+                  <span class="meta-label">PERÍODO</span>
+                  <span id="meta-period" class="meta-val">Novo Império</span>
+                </div>
+              </div>
+
+              <div class="back-hint-btn">
+                <span class="key-badge">A</span> VOLTAR
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna 3: Abas e Conteúdo Detalhado -->
+          <div class="col-god-details">
+            <!-- Abas da Imagem 4: SOBRE, PAPEL NA HISTÓRIA, ICONOGRAFIA, CURIOSIDADES -->
+            <nav class="details-tab-nav">
+              <button class="dtab-btn active" data-tab="sobre">SOBRE</button>
+              <button class="dtab-btn" data-tab="papel">PAPEL NA HISTÓRIA</button>
+              <button class="dtab-btn" data-tab="iconografia">ICONOGRAFIA</button>
+              <button class="dtab-btn" data-tab="curiosidades">CURIOSIDADES</button>
+            </nav>
+
+            <div id="tab-content-area" class="tab-content-area">
+              <!-- Preenchido dinamicamente via codex.js -->
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- Controles de Toque para Mobile / Tablet -->
+    <!-- Controles de Toque para Mobile -->
     <div id="virtual-controls" class="virtual-controls">
       <div class="dpad">
         <button id="vbtn-left" class="vbtn">◀</button>
@@ -144,7 +223,7 @@
     </div>
   </div>
 
-  <!-- Scripts do Jogo como Módulos ES6 -->
+  <!-- Script Principal -->
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
